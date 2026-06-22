@@ -1,0 +1,10 @@
+--- a/target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/platform.sh
++++ b/target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/platform.sh
+@@ -232,6 +232,7 @@ platform_do_upgrade() {
+ 		CI_ROOT_UBIPART="rootfs"
+ 		nand_do_upgrade "$1"
+ 		;;
++	tplink,archer-ax53-v1|\
+ 	yuncore,ax830|\
+ 	yuncore,ax850|\
+ 	zyxel,scr50axe)

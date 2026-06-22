@@ -1,0 +1,18 @@
+--- a/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
++++ b/target/linux/qualcommax/ipq50xx/base-files/etc/hotplug.d/firmware/11-ath11k-caldata
+@@ -11,6 +11,7 @@ case "$FIRMWARE" in
+ 	case "$board" in
+ 	elecom,wrc-x3000gs2|\
+ 	iodata,wn-dax3000gr|\
++	tplink,archer-ax53-v1|\
+ 	zyxel,scr50axe)
+ 		caldata_extract "0:art" 0x1000 0x20000
+ 		wlan_mac=$(mtd_get_mac_ascii 0:appsblenv wifi0)
+@@ -56,6 +57,7 @@ case "$FIRMWARE" in
+ 	case "$board" in
+ 	elecom,wrc-x3000gs2|\
+ 	iodata,wn-dax3000gr|\
++	tplink,archer-ax53-v1|\
+ 	zyxel,scr50axe)
+ 		caldata_extract "0:art" 0x26800 0x20000
+ 		wlan_mac=$(mtd_get_mac_ascii 0:appsblenv wifi1)

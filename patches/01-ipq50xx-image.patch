@@ -1,0 +1,29 @@
+--- a/target/linux/qualcommax/image/ipq50xx.mk
++++ b/target/linux/qualcommax/image/ipq50xx.mk
+@@ -62,6 +62,26 @@ define Device/iodata_wn-dax3000gr
+ endef
+ TARGET_DEVICES += iodata_wn-dax3000gr
+ 
++define Device/tplink_archer-ax53-v1
++	$(call Device/FitImageLzma)
++	DEVICE_VENDOR := TP-Link
++	DEVICE_MODEL := Archer AX53
++	DEVICE_VARIANT := v1
++	DEVICE_DTS := ipq5018-tplink-archer-ax53-v1
++	DEVICE_DTS_CONFIG := config@mp03.3
++	SOC := ipq5018
++	KERNEL_IN_UBI := 1
++	BLOCKSIZE := 128k
++	PAGESIZE := 2048
++	IMAGE_SIZE := 43008k
++	NAND_SIZE := 128m
++	DEVICE_PACKAGES := \
++		ath11k-firmware-ipq5018-qcn6122 \
++		kmod-dsa-rtl8365mb \
++		ipq-wifi-tplink_archer-ax53-v1
++endef
++TARGET_DEVICES += tplink_archer-ax53-v1
++
+ define Device/linksys_ipq50xx_mx_base
+ 	$(call Device/FitImageLzma)
+ 	DEVICE_VENDOR := Linksys
